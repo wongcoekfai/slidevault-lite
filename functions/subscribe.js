@@ -1,6 +1,7 @@
 // Pages Function: handles POST /subscribe, stores email in Cloudflare D1,
 // then fires the welcome email through Brevo (see functions/_lib/welcome.js).
-// No third party ever sees the address — it lives only in your Cloudflare account.
+// The address lives in our Cloudflare D1; Brevo receives it only to deliver the
+// welcome email (see privacy/index.html for the public disclosure).
 // Uses URLSearchParams (no request.formData) to avoid the node:stream dependency.
 
 import { unsubToken, unsubUrl, sendWelcome } from "./_lib/welcome.js";

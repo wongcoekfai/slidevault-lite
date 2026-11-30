@@ -751,10 +751,47 @@ USAGE_BLOCK = """<section class="prose">
       <li>{color_tip}</li>
       <li>{chart_tip}</li>
     </ul>
-    <p>License for {subject}: free for personal and commercial use — <a href="/license/">read the one-clause license</a>. For {subject} work we do not carry yet: we do not carry yet? <a href="/contact/">Request a template</a> and we will build the {subject} deck for you.</p>
+    {compare}
+    <p>License for {subject}: free for personal and commercial use — <a href="/license/">read the one-clause license</a>. Need a {subject} variation we do not carry yet? <a href="/contact/">Request a template</a> and we will build the {subject} deck for you.</p>
   </section>
 
 """
+
+
+def comparison_html(slug, it):
+    """Disambiguate the two template pairs that are otherwise too close in copy."""
+    n = it.get("slides_n") or 0
+    media = (it.get("traits") or {}).get("media", 0)
+    notes = {
+        "pitch-deck-template":
+             ("When to choose the full pitch deck",
+              "This is the %d-slide investor narrative: problem, solution, market, traction and ask. "
+             "It is the version to pick when you want room for a traction chart, a team slide and "
+             "an appendix. If you want a shorter, lower-ink version for a quick first pass, use "
+             "the <a href=\"/templates/light-startup-pitch-deck-template/\">Light Startup Pitch Deck</a>." % n),
+        "light-startup-pitch-deck-template":
+             ("When to choose the light pitch deck",
+              "This is the %d-slide, low-ink variant — restrained typography for a bright room or "
+             "a PDF sent ahead of the meeting. The outline sticks to problem, product, why now, "
+             "business model and traction. When you need more room for team and appendix detail, "
+             "use the <a href=\"/templates/pitch-deck-template/\">Startup Pitch Deck Template</a>." % n),
+        "real-estate-presentation-template":
+            ("How this differs from VERITAS",
+             "This %d-slide deck is for working agents: individual listings, tour frames, local "
+             "market data and a follow-up slide. For a photography-led developer pitch with "
+             "%d embedded images, use <a href=\"/templates/veritas-real-estate-property-template/\">VERITAS</a>."
+             % (n, media)),
+        "veritas-real-estate-property-template":
+            ("How this differs from the standard real estate deck",
+             "VERITAS is the %d-slide, image-heavy property pitch — %d embedded images, Poppins "
+             "and Noto Sans SC. For a simpler listing-and-market-data deck, use the "
+             "<a href=\"/templates/real-estate-presentation-template/\">Real Estate Presentation Template</a>."
+             % (n, media)),
+    }
+    if slug not in notes:
+        return ""
+    head, body = notes[slug]
+    return '<h2>%s</h2><p>%s</p>' % (head, body)
 
 
 def usage_html(fpath, it):
@@ -799,7 +836,8 @@ def usage_html(fpath, it):
             % html.escape(anchor))
     subject = (it.get("tag") or it.get("cat") or "presentation").lower()
     return USAGE_BLOCK.format(font_tip=font_tip, color_tip=color_tip,
-                              chart_tip=chart_tip, subject=subject)
+                              chart_tip=chart_tip, subject=subject,
+                              compare=comparison_html(it.get("slug", ""), it))
 
 
 def kit_options(selected=""):
@@ -910,7 +948,8 @@ def poll_question_for(label):
 
 def subscribe_hint_for(label):
     """Privacy line, keyed to topic so it is not byte-identical on every page."""
-    return ("No spam. Unsubscribe anytime. Your %s picks stay in our Cloudflare account only."
+    return ("No spam. Unsubscribe anytime. We use your %s choice only to send the kit you "
+            "asked for; delivery is handled by our email provider — see the Privacy Policy."
             % label)
 
 
@@ -1244,7 +1283,7 @@ def main():
             else '<div class="gallery-empty">Preview coming soon</div>')
 
         kw = "%s, %s, %s, free %s template, free ppt template, free powerpoint template, google slides template" % (
-            it["seo"].replace("—", ","), it["title"], it["tag"], it["tag"].lower())
+            it["seo"].replace(" — ", ", ").replace("—", ","), it["title"], it["tag"], it["tag"].lower())
 
         size = file_size(it["file"])
         it["size"] = size
