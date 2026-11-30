@@ -1,0 +1,43 @@
+about/index.html
+  ae28ef8c1a377f05 86,96
+assets/templates.js
+  ae28ef8c1a377f05 67-70
+tools/gen_pages.py
+  ae28ef8c1a377f05 754-755,761-796,839-840,951-952,1286
+functions/subscribe.js
+  ae28ef8c1a377f05 3-4
+tools/preflight-adsense.py
+  ae28ef8c1a377f05 1-273
+privacy/index.html
+  ae28ef8c1a377f05 77,93
+contact/index.html
+  ae28ef8c1a377f05 97-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.6",
+  "base_commit_sha": "591fff1b25dfd4f90f5c289b0705703c737ad0fe",
+  "prompts": {
+    "ae28ef8c1a377f05": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "1551acb5-a01c-4c39-af74-2f1377e09630",
+        "model": "hy4flash-free"
+      },
+      "human_author": "huangzhuohui <huangzhuohui@cvte.com>",
+      "messages": [],
+      "total_additions": 345,
+      "total_deletions": 23,
+      "accepted_lines": 335,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/420cc90f082bfefc9c24c8318c79cf02b79f454b33074f942b83b8c7d1cddfb5",
+      "token_usage": {
+        "input_tokens": 179767215,
+        "output_tokens": 955937,
+        "cache_read_tokens": 171957312,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
