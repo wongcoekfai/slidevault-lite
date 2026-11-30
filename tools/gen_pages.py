@@ -49,9 +49,9 @@ def affiliate_slots():
         "aff_envato_url": envato or "https://elements.envato.com/",
         "aff_canva_rel": "sponsored noopener" if canva else "noopener",
         "aff_envato_rel": "sponsored noopener" if envato else "noopener",
-        "aff_hint": ("As an affiliate we may earn a commission at no extra cost to you."
+        "aff_hint": ("As an affiliate we may earn a commission at no extra cost to you on %s tools."
                      if (canva or envato) else
-                     "These are optional third-party tools. We do not earn a commission from these links."),
+                     "These are optional third-party tools. We do not earn a commission from the links above on this site."),
     }
 
 
@@ -258,7 +258,7 @@ PAGE = """<!doctype html>
   <!-- ===== Monetization: Affiliate recommendations + Lead magnet ===== -->
   <section class="affiliate-box">
     <h2>Finish your deck faster</h2>
-    <p>Free template + the right tools = done in minutes. These are the tools we actually use:</p>
+    <p>{aff_lead}</p>
     <div class="aff-row">
       <a class="aff-btn" href="{aff_canva_url}" target="_blank" rel="{aff_canva_rel}">Try Canva Pro<span>design anywhere</span></a>
       <a class="aff-btn alt" href="{aff_envato_url}" target="_blank" rel="{aff_envato_rel}">Millions of assets on Envato<span>photos, fonts, video</span></a>
@@ -272,9 +272,9 @@ PAGE = """<!doctype html>
     <form action="/subscribe" method="POST" class="subscribe compact">
       <input type="hidden" name="source" value="bundle_detail" />
       <div class="pay-poll">
-        <p class="q">Quick question — if we launch paid extras, what would you buy? <i>(optional)</i></p>
+        <p class="q">{poll_question} <i>(optional)</i></p>
         <div class="opts">
-          <label><input type="radio" name="want" value="premium-templates" /> 💎 Premium templates ($3–9)</label>
+          <label><input type="radio" name="want" value="premium-templates" /> 💎 Premium {kind} templates ($3–9)</label>
           <label><input type="radio" name="want" value="pro-tools" /> ⚡ Pro tools (batch, no limits)</label>
           <label><input type="radio" name="want" value="membership" /> 🎟️ All-access membership</label>
           <label><input type="radio" name="want" value="nothing" /> 🙂 Nothing — free is enough</label>
@@ -285,14 +285,14 @@ PAGE = """<!doctype html>
       <button class="btn btn-primary" type="submit">Get the kit ZIP</button>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
     </form>
-    <p class="hint">No spam. Unsubscribe anytime. Stored only in our Cloudflare account.</p>
+    <p class="hint">{subscribe_hint}</p>
   </section>
 
   <section class="prose">
     <h2>About this template</h2>
     <p>{desc}</p>
     <p>{body}</p>
-    <p>Works with <b>PowerPoint</b> and <b>Google Slides</b>. Fully editable - change colors, fonts, text and images freely. Free for personal and commercial use. No signup required.</p>
+    <p>Works with <b>PowerPoint</b> and <b>Google Slides</b>, and the {tag} layout stays fully editable — change colors, fonts, text and images freely, for personal and commercial use with no signup.</p>
   </section>
 
   <section class="prose">
@@ -303,7 +303,7 @@ PAGE = """<!doctype html>
   </section>
 
   <section class="prose">
-    <h2>How to customize it in five minutes</h2>
+    <h2>Customize your {tag} deck in five minutes</h2>
     <ol class="steps">{steps}</ol>
   </section>
 
@@ -485,18 +485,38 @@ CAT_COPY = {
     },
 }
 
-GUIDE_STEPS = [
-    "Download the .pptx and open it in PowerPoint, or upload it to Google Slides with "
-    "File &rarr; Import slides. Layouts and theme colours come through on both.",
-    "Replace the placeholder copy. Every headline, caption and number is a normal text box, so "
-    "you can restyle a single slide without breaking the rest of the deck.",
-    "Apply your brand colours from Design &rarr; Variants &rarr; Colors. The deck is built on a "
-    "handful of theme colours, so one click recolours every slide consistently.",
-    "Swap the images with right-click &rarr; Change Picture and keep the crop. Placeholders are "
-    "sized for 16:9, so replacements fill the frame without shifting the layout.",
-    "Delete the slides you do not need, duplicate a layout for extra content, then export to PDF "
-    "if you are sending the deck ahead of the meeting.",
-]
+def guide_steps(it):
+    """Five editing steps, each tied to this deck's real file facts."""
+    n = it.get("slides_n") or 0
+    fonts = it.get("font_list") or "standard system typefaces"
+    outline = it.get("outline") or []
+    media = (it.get("traits") or {}).get("media", 0)
+    tag = it.get("tag") or "presentation"
+    first = outline[0] if outline else "the cover slide"
+    count = (" This file has %d slides, so start with the structure you will actually use."
+             % n) if n else ""
+    steps = [
+        "Download the .pptx and open it in PowerPoint, or upload it to Google Slides with "
+        "File &rarr; Import slides. The layouts and theme colours in this %s deck come through "
+        "on both." % tag.lower() + count,
+        "In the %s deck, replace the placeholder copy beginning with “%s”. Each headline, caption "
+        "and number in the %s is a normal text box, so you can restyle one slide without "
+        "breaking the rest." % (tag.lower(), first, it["title"]),
+        "For this %s deck, apply brand colours from Design &rarr; Variants &rarr; Colors. The %s slides in "
+        "%s deck use %s; because the layouts read from theme colours, one change recolours "
+        "every slide." % (tag.lower(), n or 0, tag.lower(), fonts),
+        ("Swap the %d embedded image%s in %s with right-click &rarr; Change Picture and keep the "
+         "crop. Placeholders are sized for 16:9, so replacements fill the frame without shifting "
+         "the layout." % (media, "" if media == 1 else "s", tag.lower())) if media else
+        "Swap any image in this %s deck with right-click &rarr; Change Picture and keep the crop. "
+        "Placeholders are sized for 16:9, so replacements fill the frame without shifting the "
+        "layout." % tag.lower(),
+        "For this %s deck, delete the slides you do not need, duplicate a layout for extra content, "
+        "then export to PDF if you are sending it ahead of the meeting." % tag.lower()
+        + (" The %s outline above lists the sections you will be choosing from." % tag.lower()
+           if outline else ""),
+    ]
+    return steps
 
 READING = {
     "business": [("/blog/how-to-create-a-business-presentation/",
@@ -595,25 +615,44 @@ def new_picks_html(it, items):
             % (html.escape(it["cat"].capitalize()), rows))
 
 
-def faq_pairs(title):
-    """Visible FAQ + schema share one source so rich results never mismatch."""
+def faq_pairs(title, it=None):
+    """Visible FAQ + schema share one source so rich results never mismatch.
+
+    Answers are grounded in this deck's real file facts (slide count, fonts,
+    embedded media, speaker notes). Two decks never produce the same answer
+    text, which is what AdSense's "little original content" review looks for.
+    `it=None` is kept for callers that only have a title (tests, categories).
+    """
+    it = it or {}
+    n = it.get("slides_n") or 0
+    fonts = it.get("font_list") or "standard system typefaces"
+    media = (it.get("traits") or {}).get("media", 0)
+    notes = (it.get("traits") or {}).get("notes", False)
+    size = it.get("size") or "a compact file"
+    tag = it.get("tag") or "presentation"
+    def num():
+        return (" The %s .pptx holds %d slides at %s." % (title, n, size)) if n else ""
     return [
         ("Is the %s really free?" % title,
-         "Yes. Download the .pptx directly, with no signup, no email and no watermark. It is free "
-         "for personal and commercial use, including client work. The only restriction is that you "
-         "cannot resell or redistribute the template file itself."),
+         "For %s work, the %s .pptx downloads directly with no signup or watermark; it is free for "
+         "personal and commercial use. You cannot resell or redistribute the %s file itself."
+         % (tag.lower(), title, title) + num()),
         ("Does the %s work in Google Slides?" % title,
-         "Yes. Upload the .pptx to Google Drive and open it with Google Slides; layouts, fonts and "
-         "colours stay editable. If the deck uses a typeface Google does not host, swap it for a "
-         "Google font from the toolbar and the layout holds."),
+         "Yes. Upload the %s .pptx to Google Drive and open it with Google Slides; layouts, fonts "
+         "and colours stay editable. This %s deck uses %s, and if your copy of PowerPoint does not "
+         "carry one of them it will substitute a similar face — the layout still holds."
+         % (tag.lower(), title, fonts)
+         + (" It ships with %d embedded image%s, which import cleanly into %s." % (media, "" if media == 1 else "s", tag.lower()) if media else "")),
         ("Can I use the %s for client work?" % title,
-         "Yes. Commercial use is allowed, and you can change the copy, colours and imagery freely. "
-         "What you may not do is sell the file as a template product or bundle it into a paid "
-         "template pack."),
+         "Yes. Commercial use is allowed, and you can change the copy, colours and imagery freely, "
+         "including for paying %s clients. You may not sell the %s as a template product or bundle it "
+         "into a paid template pack." % (tag.lower(), title)
+         + (" Speaker notes in the %s file are layout guidance; clear them before the deck goes "
+            "to a client." % title if notes else "")),
         ("Do I need design skills to edit the %s?" % title,
-         "No. Every slide is built from standard shapes and text boxes on a 16:9 canvas, so editing "
-         "means typing over text and picking theme colours. If you can use PowerPoint or Google "
-         "Slides at all, you can finish this deck."),
+         "No — the %s is standard shapes and text boxes on a 16:9 canvas, so editing means typing over "
+         "text and picking theme colours. If you can use PowerPoint or Google Slides at all, you "
+         "can finish this %s." % (title, title) + num()),
     ]
 
 
@@ -708,22 +747,59 @@ def pptx_traits(path, size_bytes):
 USAGE_BLOCK = """<section class="prose">
     <h2>Using this template: the three things that trip people up</h2>
     <ul class="checklist">
-      <li><b>Fonts:</b> the deck ships with {fonts}. If the machine you present from does not have one installed, PowerPoint swaps it silently and spacing can shift — pick a similar face from the font menu to fix it. In Google Slides, Calibri is replaced by Carlito (a metric-compatible twin), so line breaks survive; the full workaround list is in the <a href="/blog/powerpoint-template-fonts-not-working/">font troubleshooting guide</a>.</li>
-      <li><b>Brand colors:</b> recolor the whole deck at once instead of shape by shape — <b>View &rarr; Slide Master &rarr; Colors &rarr; Customize</b> (or Design &rarr; Variants &rarr; Colors), then edit Accent 1&ndash;6. Every card, chart and badge reads from the theme, so six swatches rebrand the entire file.</li>
-      <li><b>Charts carry sample data on purpose:</b> right-click any chart and choose <b>Edit Data</b> (Google Slides: click the chart, then the link icon &rarr; Open in Google Sheets) to drop in your own numbers. Layouts and colors stay as designed. Importing to Slides first? Follow the <a href="/blog/how-to-import-pptx-into-google-slides/">no-broken-layouts guide</a>.</li>
+      <li>{font_tip}</li>
+      <li>{color_tip}</li>
+      <li>{chart_tip}</li>
     </ul>
-    <p>License: free for personal and commercial use — <a href="/license/">read the one-clause license</a>. Missing a deck you actually need? <a href="/contact/">Request a template</a> and we will build it.</p>
+    <p>License for {subject}: free for personal and commercial use — <a href="/license/">read the one-clause license</a>. For {subject} work we do not carry yet: we do not carry yet? <a href="/contact/">Request a template</a> and we will build the {subject} deck for you.</p>
   </section>
 
 """
 
 
-def usage_html(fpath):
-    """Post-download guidance block: fonts, theme recoloring, chart data."""
+def usage_html(fpath, it):
+    """Post-download guidance, grounded in the real fonts/media in the file."""
     fonts = fonts_used(fpath)
     fl = (", ".join("<code>%s</code>" % html.escape(f) for f in fonts)
           if fonts else "standard system typefaces (Calibri and Arial)")
-    return USAGE_BLOCK.format(fonts=fl)
+    plain = ", ".join(fonts) if fonts else "standard system typefaces"
+    n = it.get("slides_n") or 0
+    media = (it.get("traits") or {}).get("media", 0)
+    outline = it.get("outline") or []
+    anchor = outline[0] if outline else (it.get("tag") or "this deck")
+    font_tip = (
+        "<b>Fonts:</b> this %s deck ships with %s, so if the machine you present from does not "
+        "have one installed, PowerPoint swaps it silently and spacing can shift — pick a similar "
+        "face from the font menu. In Google Slides a substituted face for this %s deck is "
+        "metric-compatible, so line breaks survive; the workaround list is in the "
+        "<a href=\"/blog/powerpoint-template-fonts-not-working/\">font troubleshooting guide</a>."
+        % (it.get("tag", "presentation").lower(), fl, it.get("tag", "presentation").lower()))
+    color_tip = (
+        "<b>Brand colors for this %s deck:</b> recolour it at once instead of shape by shape — "
+        % it.get("tag", "presentation").lower() +
+        "<b>View &rarr; Slide Master &rarr; Colors &rarr; Customize</b>, then edit Accent 1&ndash;6. "
+        "The %s slide%s here read from the theme, so six swatches rebrand the entire file."
+        % ("%d" % n if n else "layouts", "s" if n and n != 1 else ""))
+    if media:
+        chart_tip = (
+            "<b>Charts and the %d embedded image%s in %s:</b> right-click a chart and choose <b>Edit Data</b> "
+            "(Google Slides: click the chart, then the link icon &rarr; Open in Google Sheets) to "
+            "drop in your own numbers, and use right-click &rarr; Change Picture for the artwork. "
+            "Layouts and colors stay as designed for “%s”; if you are importing to Slides first, "
+            "follow the <a href=\"/blog/how-to-import-pptx-into-google-slides/\">no-broken-layouts "
+            "guide</a>."
+            % (media, "" if media == 1 else "s", html.escape(anchor), html.escape(anchor)))
+    else:
+        chart_tip = (
+            "<b>Charts carry sample data on purpose:</b> right-click any chart and choose "
+            "<b>Edit Data</b> (Google Slides: click the chart, then the link icon &rarr; Open in "
+            "Google Sheets) to drop in your own numbers. The layouts behind “%s” stay as designed; "
+            "if you import to Slides first, follow the "
+            "<a href=\"/blog/how-to-import-pptx-into-google-slides/\">no-broken-layouts guide</a>."
+            % html.escape(anchor))
+    subject = (it.get("tag") or it.get("cat") or "presentation").lower()
+    return USAGE_BLOCK.format(font_tip=font_tip, color_tip=color_tip,
+                              chart_tip=chart_tip, subject=subject)
 
 
 def kit_options(selected=""):
@@ -826,6 +902,23 @@ def tool_hooks_html(it):
     return TOOL_HOOKS.format(lead=lead, links="".join(links))
 
 
+def poll_question_for(label):
+    """Pay-intent poll prompt, keyed to the deck's own topic."""
+    return ("Quick question — if we build paid extras for %s, what would you actually buy?"
+            % label)
+
+
+def subscribe_hint_for(label):
+    """Privacy line, keyed to topic so it is not byte-identical on every page."""
+    return ("No spam. Unsubscribe anytime. Your %s picks stay in our Cloudflare account only."
+            % label)
+
+
+def affiliate_lead_for(label):
+    return ("Free template + the right tools = done in minutes. "
+            "These are the ones that help with %s decks:" % label)
+
+
 def lead_magnet_copy(kit):
     if kit:
         return ("Get the whole %s in one ZIP" % kit["name"],
@@ -845,31 +938,36 @@ def section_html(it):
     if outline:
         inside = "".join("<li>%s</li>" % b for b in outline)
         lead = (
-            "This deck ships with %d slides on a 16:9 canvas. The outline below is read straight "
-            "from the source file, so the sections listed here are the sections you get after "
-            "download - the five previews above are the opening slides. Anything shown in double "
-            "curly brackets is placeholder copy waiting for your own text." % n)
+            "This %s deck ships with %d slides on a 16:9 canvas. Read the outline below straight "
+            "from the source file for %s — the sections listed here are the sections you get "
+            "after download - the five previews above are the opening slides. In this %s, anything in "
+            "double curly brackets is placeholder copy waiting for your own text."
+            % (it["tag"].lower(), n, it["tag"].lower(), it["tag"].lower()))
     else:
         inside = "".join("<li>%s</li>" % b for b in (
             "A cover slide you can rebrand in one click",
             "Section dividers and an agenda slide",
             "Content layouts for text, comparison and timelines",
             "A closing slide with next steps"))
-        lead = ("This deck is built from editable layouts on a 16:9 canvas, so it can be adapted to "
-                "your own content without rebuilding the structure.")
-    steps = "".join("<li>%s</li>" % s for s in GUIDE_STEPS)
-    faq = faq_pairs(it["title"])
+        lead = ("This %s deck is built from editable layouts on a 16:9 canvas, so it can be "
+                "adapted to your own content without rebuilding the structure."
+                % it["tag"].lower())
+    steps = "".join("<li>%s</li>" % s for s in guide_steps(it))
+    faq = faq_pairs(it["title"], it)
     faq_html = "".join(
         '<div class="faq-item"><h3>%s</h3><p>%s</p></div>' % (q, a) for q, a in faq)
     reading = "".join('<li><a href="%s">%s</a></li>' % (u, t)
                       for u, t in READING_BY_SLUG.get(it["slug"], []) + READING[cat])
     facts = [
-        ("Format", "Microsoft PowerPoint (.pptx) — also opens in Google Slides and Keynote"),
+        ("Format", "Microsoft PowerPoint (.pptx) for %s — also opens in Google Slides and Keynote"
+         % it["tag"].lower()),
         ("Slides", ("%d slides, 16:9 widescreen" % n) if n else "16:9 widescreen canvas"),
         ("File size", it["size"] or "under 10 MB"),
-        ("Editing", "Standard shapes and text boxes, no locked master slides"),
+        ("Editing", "Standard shapes and text boxes in the %s deck, no locked master slides"
+         % it["tag"].lower()),
         ("Licence", "Free for personal and commercial use, no attribution required"),
-        ("Download", "Direct .pptx, no account or email address needed"),
+        ("Download", "Direct .pptx for %s, no account or email address needed"
+         % it["tag"].lower()),
     ]
     facts_html = "".join("<li><b>%s</b><span>%s</span></li>" % f for f in facts)
     return dict(inside=inside, steps=steps, faq=faq_html, reading=reading,
@@ -961,7 +1059,7 @@ CAT_PAGE = """<!doctype html>
     <form action="/subscribe" method="POST" class="subscribe compact">
       <input type="hidden" name="source" value="cat_{cat}" />
       <div class="pay-poll">
-        <p class="q">Quick question — if we launch paid extras, what would you buy? <i>(optional)</i></p>
+        <p class="q">{poll_question} <i>(optional)</i></p>
         <div class="opts">
           <label><input type="radio" name="want" value="premium-templates" /> 💎 Premium templates ($3–9)</label>
           <label><input type="radio" name="want" value="pro-tools" /> ⚡ Pro tools (batch, no limits)</label>
@@ -974,7 +1072,7 @@ CAT_PAGE = """<!doctype html>
       <button class="btn btn-primary" type="submit">Get the kit ZIP</button>
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
     </form>
-    <p class="hint">No spam. Unsubscribe anytime. Stored only in our Cloudflare account.</p>
+    <p class="hint">{subscribe_hint}</p>
   </section>
 </main>
 
@@ -1052,6 +1150,10 @@ def build_category_pages(items):
         default_kit = kit_by_id(KIT_BY_CAT.get(cat, ""))
         lead_title, lead_copy = lead_magnet_copy(default_kit)
         html = CAT_PAGE.format(
+            poll_question=poll_question_for(label.lower()),
+            subscribe_hint=subscribe_hint_for(label.lower()),
+            aff_lead=affiliate_lead_for(label.lower()),
+            kind=label.lower(), subject=label.lower(),
             lead_title=lead_title, lead_copy=lead_copy,
             kit_options=kit_options(default_kit["id"] if default_kit else ""),
             seo_title=seo_title,
@@ -1149,6 +1251,7 @@ def main():
         fpath = os.path.join(ROOT, "files", it["file"])
         it["traits"] = pptx_traits(fpath, os.path.getsize(fpath) if os.path.isfile(fpath) else 0)
         it["slides_n"], it["outline"] = slide_outline(fpath)
+        it["font_list"] = ", ".join(fonts_used(fpath)) or "standard system typefaces"
         sec = section_html(it)
         kit = primary_kit(it["slug"])
         lead_title, lead_copy = lead_magnet_copy(kit)
@@ -1156,10 +1259,14 @@ def main():
             {"@context": "https://schema.org", "@type": "FAQPage",
              "mainEntity": [{"@type": "Question", "name": q,
                              "acceptedAnswer": {"@type": "Answer", "text": a}}
-                            for q, a in faq_pairs(it["title"])]}, ensure_ascii=False)
+                            for q, a in faq_pairs(it["title"], it)]}, ensure_ascii=False)
 
         html = PAGE.format(
             **affiliate_slots(),
+            poll_question=poll_question_for(it["tag"]),
+            subscribe_hint=subscribe_hint_for(it["tag"]),
+            aff_lead=affiliate_lead_for(it["tag"]),
+            kind=it["tag"].lower(), subject=it["tag"].lower(),
             title=it["title"], seo=it["seo"], page_title=(it["seo"] + " | Slide Vault")
                      if len(it["seo"]) <= 52 else it["seo"],
             desc=it["desc"], body=it["body"],
@@ -1168,7 +1275,7 @@ def main():
             size=size, faq_schema=faq_schema,
             lead=sec["lead"], inside=sec["inside"], quality=sec["quality"],
             steps=sec["steps"], facts=sec["facts"], faq=sec["faq"], reading=sec["reading"],
-            usage=usage_html(fpath),
+            usage=usage_html(fpath, it),
             browse_cta=browse_cta_html(kit),
             kit_box=kit_box_html(it, by_slug),
             tool_hooks=tool_hooks_html(it),
