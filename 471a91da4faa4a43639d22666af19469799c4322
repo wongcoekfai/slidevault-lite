@@ -1,0 +1,33 @@
+tools/test-content-originality.py
+  ae28ef8c1a377f05 1-73
+tools/gen_pages.py
+  ae28ef8c1a377f05 261,275,277,288,295,306,488-501,511-513,517-519,618-634,641-643,647,650-651,750-752,760-761,765-775,777-790,792-802,905-921,941-944,952-956,962-963,966-967,969-970,1062,1075,1153-1156,1254,1262,1266-1269,1278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.6",
+  "base_commit_sha": "471a91da4faa4a43639d22666af19469799c4322",
+  "prompts": {
+    "ae28ef8c1a377f05": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "1551acb5-a01c-4c39-af74-2f1377e09630",
+        "model": "hy4flash-free"
+      },
+      "human_author": "huangzhuohui <huangzhuohui@cvte.com>",
+      "messages": [],
+      "total_additions": 249,
+      "total_deletions": 74,
+      "accepted_lines": 195,
+      "overriden_lines": 14,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/96651d7f1b209056b474299b6c89f34dbbc121884b5ae7870b03f4d874a607a9",
+      "token_usage": {
+        "input_tokens": 171226880,
+        "output_tokens": 929442,
+        "cache_read_tokens": 163562816,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
