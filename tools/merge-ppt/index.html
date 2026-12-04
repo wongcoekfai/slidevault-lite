@@ -19,13 +19,85 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="stylesheet" href="/assets/style.css?v=11" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this PowerPoint merger really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool runs entirely in your browser and is completely free, with no sign-up, watermark or file limit."}},
-{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The merge happens locally in your browser using JavaScript. Your presentations never leave your device, which makes it safe for confidential decks."}},
-{"@type":"Question","name":"Will the merged slides keep their original design?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each file's slide masters and layouts are imported, so slides from different presentations keep their original fonts, colors and backgrounds."}},
-{"@type":"Question","name":"Does it work with .ppt files or Google Slides?","acceptedAnswer":{"@type":"Answer","text":"Only .pptx files are supported. If your deck is in Google Slides, download it as .pptx first (File → Download → Microsoft PowerPoint). Legacy .ppt files must be converted to .pptx in PowerPoint first."}},
-{"@type":"Question","name":"How do I choose the slide order?","acceptedAnswer":{"@type":"Answer","text":"Slides are combined in the order the files are listed. Use the up and down arrows in the file list to reorder files before merging."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — no sign-up, no watermark, no daily limit. The site is supported by ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will slides from different files keep their design?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each file's slide master and layouts are carried over, so a slide from deck B still looks like it did in deck B after merging."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I merge .ppt or Google Slides files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only .pptx is supported. Google Slides: use File → Download → Microsoft PowerPoint (.pptx) first. Legacy .ppt files need a quick save-as .pptx in PowerPoint."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a file size limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Practically, your device's memory is the limit. Decks up to ~100 MB total merge comfortably on most computers; very large files on old phones may be slow."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you keep a copy of my presentation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Files are read into your browser's memory, merged there, and handed straight back to you as a download. Nothing is stored or sent anywhere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I merge presentations with different slide sizes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The tool keeps each source deck's own slide master and dimensions, so a 4:3 deck and a 16:9 deck can be combined. The result opens normally; slides simply retain their original aspect ratio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a limit to how many files I can merge?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No hard limit is imposed by the tool — your device's memory is the practical ceiling. Merging a handful of decks works on any modern browser; for very large batches, combine them in groups and merge the results."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I combine PowerPoint slides from different authors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add each author's file, arrange them in the order you want, and press Merge. Because each slide master is imported, styling from different authors is preserved instead of being restyled to one theme."
+   }
+  }
+ ]
+}
+</script>
+<!-- ENRICH:HOWTOSCHEMA:v1 -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to merge two or more PowerPoint files into one deck","description":"Free, private guide that runs entirely in your browser; no upload, no sign-up.","step":[
+    {"@type":"HowToStep","name":"Step 1","text":"Open the Merge PowerPoint tool and choose two or more .pptx files, or drag them onto the page."},
+    {"@type":"HowToStep","name":"Step 2","text":"Put the files in the order you want their slides to appear — use the arrows to move a deck up or down."},
+    {"@type":"HowToStep","name":"Step 3","text":"Press Merge and wait a few seconds while the presentations are combined locally in your browser."},
+    {"@type":"HowToStep","name":"Step 4","text":"Download the single merged .pptx file; each deck keeps its original slide master, fonts and colours."}
+  ]}
 </script>
 <!-- ===== Monetization: Google AdSense ===== -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6730005742175239" crossorigin="anonymous"></script>
@@ -135,6 +207,12 @@
 
   <p class="hint"><b>Full walkthrough:</b> <a href="/blog/how-to-merge-powerpoint-presentations/" style="color:var(--accent-2);">How to merge PowerPoint presentations without losing the design</a></p>
 
+<!-- ENRICH:TOOL:v1:start -->
+<h2>When you need a PowerPoint merger</h2>
+  <p>The common reason to <b>merge PowerPoint presentations</b> is that work arrives in pieces: a quarterly report split across teams, a training course assembled from separate modules, a pitch deck plus an appendix from finance, or slides a colleague sent as their own file. Instead of copying slides between windows and losing the formatting, a <b>PPTX merger</b> joins the files directly and carries each deck's slide master across — so slides from deck B still look like deck B.</p>
+  <p>Most free online tools upload your files to a server to do this. This one is a <b>PowerPoint combiner</b> that works entirely in your browser: nothing is transmitted, there is no queue, no sign-up and no watermark. That matters for internal reports and client work you would rather not hand to a third party. If the combined file ends up too big to email, run it through our <a href="/tools/compress-ppt/" style="color:var(--accent-2);">Compress PPT</a> tool next; if you need only selected slides from each deck, use <a href="/tools/split-ppt/" style="color:var(--accent-2);">Split PPT</a> first and merge just the parts you want.</p>
+  <p>Looking for slides worth combining? Our <a href="/#templates" style="color:var(--accent-2);">free PowerPoint templates</a> include matching business, marketing and startup decks that share a visual style — far easier to merge cleanly than unrelated files. For the full walkthrough, see <a href="/blog/how-to-merge-powerpoint-presentations/" style="color:var(--accent-2);">how to merge PowerPoint presentations without losing the design</a>.</p>
+<!-- ENRICH:TOOL:v1:end -->
   <h2>FAQ</h2>
   <div class="tool-faq">
     <h3>Is it really free?</h3>
@@ -147,6 +225,13 @@
     <p>Practically, your device's memory is the limit. Decks up to ~100&nbsp;MB total merge comfortably on most computers; very large files on old phones may be slow.</p>
     <h3>Do you keep a copy of my presentation?</h3>
     <p>No. Files are read into your browser's memory, merged there, and handed straight back to you as a download. Nothing is stored or sent anywhere.</p>
+
+    <h3>Can I merge presentations with different slide sizes?</h3>
+    <p>Yes. The tool keeps each source deck's own slide master and dimensions, so a 4:3 deck and a 16:9 deck can be combined. The result opens normally; slides simply retain their original aspect ratio.</p>
+    <h3>Is there a limit to how many files I can merge?</h3>
+    <p>No hard limit is imposed by the tool — your device's memory is the practical ceiling. Merging a handful of decks works on any modern browser; for very large batches, combine them in groups and merge the results.</p>
+    <h3>How do I combine PowerPoint slides from different authors?</h3>
+    <p>Add each author's file, arrange them in the order you want, and press Merge. Because each slide master is imported, styling from different authors is preserved instead of being restyled to one theme.</p>
   </div>
 
   <h2>More free PowerPoint tools</h2>

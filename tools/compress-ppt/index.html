@@ -19,13 +19,85 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="stylesheet" href="/assets/style.css?v=11" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this PowerPoint compressor really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool runs entirely in your browser and is completely free, with no sign-up, watermark or file limit."}},
-{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens locally in your browser using JavaScript. Your presentation never leaves your device, which makes it safe for confidential decks."}},
-{"@type":"Question","name":"How much smaller will my file get?","acceptedAnswer":{"@type":"Answer","text":"It depends on the content. Decks full of photos and large PNG screenshots typically shrink by 40–90% thanks to image optimization. Even decks without images get smaller because the file is repacked with maximum compression."}},
-{"@type":"Question","name":"Will the compressed deck look the same?","acceptedAnswer":{"@type":"Answer","text":"Visually the difference is barely noticeable: oversized photos are scaled down to a sensible resolution and re-encoded at high quality. Text, charts, colors and animations are untouched."}},
-{"@type":"Question","name":"What is the difference between Basic and Strong compression?","acceptedAnswer":{"@type":"Answer","text":"Basic keeps images at up to 1920px and quality 82 — recommended for most decks. Strong scales images to 1280px and quality 70 for the smallest file, best when you just need to email or upload the deck."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — no sign-up, no watermark, no daily limit. The site is supported by ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much smaller will my file get?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Photo-heavy decks typically shrink by 40–90%. Even decks with no images get smaller, because the file is repacked with maximum compression."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the deck look the same?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visually the difference is barely noticeable. Only oversized images are scaled down and re-encoded at high quality; everything else is byte-for-byte identical."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I compress .ppt or Google Slides files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only .pptx is supported. Google Slides: use File → Download → Microsoft PowerPoint (.pptx) first. Legacy .ppt files need a quick save-as .pptx in PowerPoint."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you keep a copy of my presentation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Files are read into your browser's memory, compressed there, and handed straight back as a download. Nothing is stored or sent anywhere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I compress a PowerPoint to under 10 MB?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose Strong compression and run the deck through the tool. Photo-heavy presentations typically fall well below 10 MB; if yours is still large, the remaining weight is usually embedded video or audio, which image compression cannot reduce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will compressing remove animations, video or audio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The tool only touches oversized images and the way the archive is packed. Animations, transitions, embedded video, audio, charts and text are preserved exactly as they are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a way to reduce a PPTX file size without PowerPoint?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — that is exactly what this page does. It runs in your browser, so you can shrink a deck on a Chromebook, a locked-down work computer, or a phone without installing any software or uploading the file."
+   }
+  }
+ ]
+}
+</script>
+<!-- ENRICH:HOWTOSCHEMA:v1 -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to compress a PowerPoint (.pptx) file in your browser","description":"Free, private guide that runs entirely in your browser; no upload, no sign-up.","step":[
+    {"@type":"HowToStep","name":"Step 1","text":"Open the Compress PowerPoint tool and choose a .pptx file to upload from your device."},
+    {"@type":"HowToStep","name":"Step 2","text":"Select a compression level: Basic for near-original quality, or Strong for the smallest file size."},
+    {"@type":"HowToStep","name":"Step 3","text":"Press Compress and wait a few seconds while the images are optimized locally in your browser."},
+    {"@type":"HowToStep","name":"Step 4","text":"Download the compressed .pptx file and send or upload it — the slides and design are unchanged."}
+  ]}
 </script>
 <!-- ===== Monetization: Google AdSense ===== -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6730005742175239" crossorigin="anonymous"></script>
@@ -150,6 +222,12 @@
 
   <p class="hint"><b>Full walkthrough:</b> <a href="/blog/how-to-compress-a-powerpoint/" style="color:var(--accent-2);">How to compress a PowerPoint file without wrecking the images</a></p>
 
+<!-- ENRICH:TOOL:v1:start -->
+<h2>When you need to make a PowerPoint file smaller</h2>
+  <p>The fastest way to <b>compress a PowerPoint</b> is to fix what makes it heavy in the first place. Almost every oversized <b>.pptx</b> comes down to a handful of full-resolution photos pasted straight from a phone or camera, plus screenshots saved as PNG. This tool <b>reduces PPTX file size</b> by rescaling those images to a sensible resolution, re-encoding them efficiently and repacking the archive — no PowerPoint installation, no upload, no watermark.</p>
+  <p>People usually arrive here with one of a few concrete problems: an email server that rejects attachments over 10 MB or 20 MB; a learning platform (Canvas, Moodle, Blackboard) with a strict upload cap; a shared drive or Slack/Teams channel that throttles large files; or a client who needs a <b>smaller PowerPoint file</b> they can open on a slow connection. If you need to <b>compress a PPTX to under 10 MB</b>, choose <i>Strong</i> and check the reported size before sending — photo-heavy decks often drop by 40–90%.</p>
+  <p>Because everything runs locally, a <b>PPT compressor</b> like this one is also the safe choice for confidential decks: the presentation is never uploaded to a server, so internal numbers and client data stay on your machine. If you only want to shrink the embedded pictures rather than the whole deck, start with our <a href="/tools/extract-images/" style="color:var(--accent-2);">Extract Images</a> tool; if you want to avoid the problem next time, pick a lighter design from our <a href="/#templates" style="color:var(--accent-2);">free PowerPoint templates</a>.</p>
+<!-- ENRICH:TOOL:v1:end -->
   <h2>FAQ</h2>
   <div class="tool-faq">
     <h3>Is it really free?</h3>
@@ -162,6 +240,13 @@
     <p>Only .pptx is supported. Google Slides: use <i>File → Download → Microsoft PowerPoint (.pptx)</i> first. Legacy .ppt files need a quick save-as .pptx in PowerPoint.</p>
     <h3>Do you keep a copy of my presentation?</h3>
     <p>No. Files are read into your browser's memory, compressed there, and handed straight back as a download. Nothing is stored or sent anywhere.</p>
+
+    <h3>How do I compress a PowerPoint to under 10 MB?</h3>
+    <p>Choose Strong compression and run the deck through the tool. Photo-heavy presentations typically fall well below 10 MB; if yours is still large, the remaining weight is usually embedded video or audio, which image compression cannot reduce.</p>
+    <h3>Will compressing remove animations, video or audio?</h3>
+    <p>No. The tool only touches oversized images and the way the archive is packed. Animations, transitions, embedded video, audio, charts and text are preserved exactly as they are.</p>
+    <h3>Is there a way to reduce a PPTX file size without PowerPoint?</h3>
+    <p>Yes — that is exactly what this page does. It runs in your browser, so you can shrink a deck on a Chromebook, a locked-down work computer, or a phone without installing any software or uploading the file.</p>
   </div>
 
   <h2>Need to combine decks instead?</h2>

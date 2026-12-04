@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://slidevaulte.com/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://slidevaulte.com/blog/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://slidevaulte.com/tools/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://slidevaulte.com/about/</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://slidevaulte.com/contact/</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://slidevaulte.com/privacy/</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://slidevaulte.com/license/</loc><lastmod>2026-11-27</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://slidevaulte.com/blog/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slidevaulte.com/tools/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slidevaulte.com/about/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://slidevaulte.com/contact/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://slidevaulte.com/privacy/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://slidevaulte.com/license/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://slidevaulte.com/tools/clean-metadata/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/tools/compress-ppt/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/tools/extract-images/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -14,12 +14,12 @@
   <url><loc>https://slidevaulte.com/tools/ppt-stats/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/tools/remove-notes/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/tools/split-ppt/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://slidevaulte.com/templates/business/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://slidevaulte.com/templates/education/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://slidevaulte.com/templates/healthcare/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://slidevaulte.com/templates/marketing/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://slidevaulte.com/templates/sales/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://slidevaulte.com/templates/startup/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://slidevaulte.com/templates/business/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://slidevaulte.com/templates/education/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://slidevaulte.com/templates/healthcare/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://slidevaulte.com/templates/marketing/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://slidevaulte.com/templates/sales/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://slidevaulte.com/templates/startup/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://slidevaulte.com/templates/academic-defense-template/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/templates/aether-financial-consulting-template/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/templates/all-hands-template/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -86,6 +86,7 @@
   <url><loc>https://slidevaulte.com/templates/veritas-real-estate-property-template/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/templates/weekly-status-update-template/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://slidevaulte.com/templates/workshop-presentation-template/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slidevaulte.com/blog/how-to-write-a-project-proposal/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-build-a-financial-consulting-deck/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-present-clinical-data-to-a-non-clinical-audience/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-structure-a-thesis-defense-presentation/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -99,7 +100,6 @@
   <url><loc>https://slidevaulte.com/blog/how-to-convert-ppt-to-pdf/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-make-a-pitch-deck/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-structure-a-quarterly-business-review/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://slidevaulte.com/blog/how-to-write-a-project-proposal/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-compress-a-powerpoint/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-merge-powerpoint-presentations/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://slidevaulte.com/blog/how-to-extract-images-from-powerpoint/</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

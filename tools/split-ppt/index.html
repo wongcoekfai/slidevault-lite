@@ -19,14 +19,85 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="stylesheet" href="/assets/style.css?v=11" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this PowerPoint splitter really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool runs entirely in your browser and is completely free, with no sign-up, watermark or file limit."}},
-{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The split happens locally in your browser using JavaScript. Your presentation never leaves your device, which makes it safe for confidential decks."}},
-{"@type":"Question","name":"How do I split a PowerPoint into individual slides?","acceptedAnswer":{"@type":"Answer","text":"Choose \"One file per slide\", pick your .pptx file and press Split. You get a ZIP with one .pptx file per slide, each keeping the original design, fonts and background."}},
-{"@type":"Question","name":"Can I split a deck into equal parts instead of single slides?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose \"Every N slides\" and set the part size — for example 10 slides per part. The last part contains the remaining slides if the count is not divisible."}},
-{"@type":"Question","name":"Why is each split file almost as large as the original?","acceptedAnswer":{"@type":"Answer","text":"Every part keeps the deck's slide masters, layouts and theme media so slides look identical. In image-heavy decks most of the size comes from that shared media. You can run each part through our Compress PPT tool afterwards to shrink it."}},
-{"@type":"Question","name":"Does it work with .ppt files or Google Slides?","acceptedAnswer":{"@type":"Answer","text":"Only .pptx files are supported. If your deck is in Google Slides, download it as .pptx first (File → Download → Microsoft PowerPoint). Legacy .ppt files must be converted to .pptx in PowerPoint first."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — no sign-up, no watermark, no daily limit. The site is supported by ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I extract a single slide from a big deck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose One file per slide and split — then just keep the slide file you need and delete the rest. Every slide keeps its original design."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are the parts almost as big as the original?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each part carries the deck's shared slide masters and theme media so the design stays intact — in photo-heavy decks that media is most of the file size. Run the parts through our Compress PPT tool to shrink them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I split .ppt or Google Slides files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only .pptx is supported. Google Slides: use File → Download → Microsoft PowerPoint (.pptx) first. Legacy .ppt files need a quick save-as .pptx in PowerPoint."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you keep a copy of my presentation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The file is read into your browser's memory, split there, and handed straight back to you as a ZIP download. Nothing is stored or sent anywhere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I split a deck into groups of slides instead of one per slide?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose 'Every N slides' and set the part size — for example 10 produces files of 10 slides each. This is the quickest way to share a long deck in manageable chunks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the split slides keep the original theme and fonts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each output file is built from the source deck's slide masters and layouts, so fonts, colours, backgrounds and animations stay exactly as they were."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I pull out just one slide for a handout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose 'One file per slide' and split, then keep only the file you need. Because each slide is a valid .pptx on its own, you can print, email or further edit that single slide."
+   }
+  }
+ ]
+}
+</script>
+<!-- ENRICH:HOWTOSCHEMA:v1 -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to split a PowerPoint presentation into separate slide files","description":"Free, private guide that runs entirely in your browser; no upload, no sign-up.","step":[
+    {"@type":"HowToStep","name":"Step 1","text":"Open the Split PowerPoint tool and choose the .pptx deck you want to break apart."},
+    {"@type":"HowToStep","name":"Step 2","text":"Pick a mode: One file per slide, or Every N slides to create fixed-size parts."},
+    {"@type":"HowToStep","name":"Step 3","text":"Press Split and wait a few seconds while the deck is divided locally in your browser."},
+    {"@type":"HowToStep","name":"Step 4","text":"Download the ZIP containing all the split .pptx files; each keeps the original theme and design."}
+  ]}
 </script>
 <!-- ===== Monetization: Google AdSense ===== -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6730005742175239" crossorigin="anonymous"></script>
@@ -151,6 +222,12 @@
 
   <p class="hint"><b>Full walkthrough:</b> <a href="/blog/how-to-split-a-powerpoint-presentation/" style="color:var(--accent-2);">How to split a PowerPoint into separate slide files</a></p>
 
+<!-- ENRICH:TOOL:v1:start -->
+<h2>When you need to split a presentation</h2>
+  <p>A <b>PPTX splitter</b> is useful far more often than people expect. You may need to <b>extract a single slide</b> from a big deck and send only that slide to a colleague; break a long workshop into separate files for each session; share only the relevant section of a client deck; or prepare handouts where one slide per file is easier to print. This tool handles all of those cases without installing PowerPoint or uploading anything.</p>
+  <p>Choose <i>One file per slide</i> to <b>split PowerPoint slides</b> into individual presentations, or <i>Every N slides</i> to cut a long deck into fixed-size parts — handy when an email or upload limit makes a single large file impractical. Every output file keeps the original slide master, layouts and theme, so the result looks exactly like the source. Everything happens locally in your browser: a private, free alternative to the servers behind most online splitters.</p>
+  <p>Each part still carries the deck's shared theme media, so splitting a photo-heavy deck produces parts that are almost as large as the original. Follow up with our <a href="/tools/compress-ppt/" style="color:var(--accent-2);">Compress PPT</a> tool to shrink them, or use <a href="/tools/merge-ppt/" style="color:var(--accent-2);">Merge PPT</a> to recombine selected slides afterwards. For a step-by-step guide see <a href="/blog/how-to-split-a-powerpoint-presentation/" style="color:var(--accent-2);">how to split a PowerPoint into separate slide files</a>.</p>
+<!-- ENRICH:TOOL:v1:end -->
   <h2>FAQ</h2>
   <div class="tool-faq">
     <h3>Is it really free?</h3>
@@ -163,6 +240,13 @@
     <p>Only .pptx is supported. Google Slides: use <i>File → Download → Microsoft PowerPoint (.pptx)</i> first. Legacy .ppt files need a quick save-as .pptx in PowerPoint.</p>
     <h3>Do you keep a copy of my presentation?</h3>
     <p>No. The file is read into your browser's memory, split there, and handed straight back to you as a ZIP download. Nothing is stored or sent anywhere.</p>
+
+    <h3>Can I split a deck into groups of slides instead of one per slide?</h3>
+    <p>Yes. Choose 'Every N slides' and set the part size — for example 10 produces files of 10 slides each. This is the quickest way to share a long deck in manageable chunks.</p>
+    <h3>Will the split slides keep the original theme and fonts?</h3>
+    <p>Yes. Each output file is built from the source deck's slide masters and layouts, so fonts, colours, backgrounds and animations stay exactly as they were.</p>
+    <h3>How do I pull out just one slide for a handout?</h3>
+    <p>Choose 'One file per slide' and split, then keep only the file you need. Because each slide is a valid .pptx on its own, you can print, email or further edit that single slide.</p>
   </div>
 
   <h2>More free PowerPoint tools</h2>
