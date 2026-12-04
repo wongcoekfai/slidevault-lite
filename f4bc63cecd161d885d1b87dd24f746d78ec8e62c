@@ -1,0 +1,33 @@
+blog/posts/how-to-write-a-project-proposal.md
+  a46aff7ff2b4faec 2-4,8,10-12,25,27,29,31,33,35,37,39,41,43,45-66,68-78,80
+tools/enrich_major_tools.py
+  a46aff7ff2b4faec 1-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.1",
+  "base_commit_sha": "f4bc63cecd161d885d1b87dd24f746d78ec8e62c",
+  "prompts": {
+    "a46aff7ff2b4faec": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "a7350962-9b47-4345-b88e-45be19d3b50f",
+        "model": "fast-model"
+      },
+      "human_author": null,
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 226,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/962cc7384b88023fe8e1eed7c98916521ee063c4d59192d278ba059f35c81b27",
+      "token_usage": {
+        "input_tokens": 188781170,
+        "output_tokens": 976175,
+        "cache_read_tokens": 175329280,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
