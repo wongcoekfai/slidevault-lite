@@ -1033,7 +1033,7 @@ CAT_PAGE = """<!doctype html>
 <meta name="twitter:image" content="{ogimg}" />
 <link rel="stylesheet" href="/assets/style.css?v={cssver}" />
 {schema}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6730005742175239" crossorigin="anonymous"></script>
+<!-- Category hub pages are navigation screens; no AdSense code here. -->
 </head>
 <body>
 <header class="site-header">

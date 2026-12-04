@@ -109,13 +109,43 @@ def main() -> int:
             fail(f"ads.txt content unexpected: {line}")
             issues += 1
 
-    # 2. Ad code on public pages
+    # 2. Ad code ONLY on content pages, never on navigation/utility screens.
+    # Google Inventory Value policy forbids ads on navigation, alerts, dead-end
+    # and low-value screens. The old check ("ad code on every page") was wrong.
     ad_script = "adsbygoogle.js"
-    missing = [p.relative_to(ROOT) for p in files if ad_script not in p.read_text(encoding="utf-8")]
-    if missing:
-        warn(f"ad code missing on {len(missing)} public page(s): {', '.join(str(x) for x in missing[:8])}")
+    utility = {
+        "about/index.html", "contact/index.html", "privacy/index.html",
+        "license/index.html", "blog/index.html", "tools/index.html",
+        "templates/business/index.html", "templates/marketing/index.html",
+        "templates/startup/index.html", "templates/sales/index.html",
+        "templates/education/index.html", "templates/healthcare/index.html",
+        "404.html",
+    }
+    utility_with_ads: list[str] = []
+    content_missing: list[str] = []
+    for p in files:
+        rel = p.relative_to(ROOT).as_posix()
+        has_ad = ad_script in p.read_text(encoding="utf-8")
+        if rel in utility:
+            if has_ad:
+                utility_with_ads.append(rel)
+        elif not has_ad:
+            content_missing.append(rel)
+    not_found = ROOT / "404.html"
+    if not_found.exists() and ad_script in not_found.read_text(encoding="utf-8"):
+        utility_with_ads.append("404.html")
+    if utility_with_ads:
+        fail("ad code found on navigation/utility screen(s): "
+             + ", ".join(sorted(set(utility_with_ads))))
+        issues += 1
     else:
-        ok(f"ad code present on all {len(files)} public pages")
+        ok(f"no ad code on {len(utility)} navigation/utility screens")
+    if content_missing:
+        fail("ad code missing on content page(s): "
+             + ", ".join(sorted(content_missing)[:8]))
+        issues += 1
+    else:
+        ok(f"ad code present on all {len(files) - len(utility) + 1} content pages")
 
     # 3. robots.txt
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").exists() else ""
