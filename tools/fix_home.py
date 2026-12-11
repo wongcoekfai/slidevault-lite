@@ -24,7 +24,13 @@ SITE = "https://slidevaulte.com"
 
 START = "<!-- ALL_TEMPLATES_INDEX_START -->"
 END = "<!-- ALL_TEMPLATES_INDEX_END -->"
-GRID = '<div class="grid" id="template-grid"><!-- rendered by app.js --></div>'
+# The template grid is either the empty placeholder, or already pre-rendered
+# by tools/prerender_home.py (cards on one line, wrapped in its markers).
+GRID_RE = re.compile(
+    r'<div class="grid" id="template-grid">'
+    r'(?:<!-- rendered by app\.js -->'
+    r'|<!-- prerendered by tools/prerender_home\.py -->\n[^\n]*\n<!-- /prerender -->)'
+    r'</div>')
 ITEM_RE = re.compile(r'\{\s*slug:\s*"([^"]+)",\s*title:\s*"([^"]+)"', re.S)
 LD_RE = re.compile(
     r'(<script type="application/ld\+json" id="tpl-list">\s*)(.*?)(\s*</script>)', re.S)
@@ -67,12 +73,14 @@ def main():
                '<noscript><p class="cat-links">%s</p></noscript>\n      '
                % (len(links), joined, joined))
 
-    if GRID not in s:
+    grid = GRID_RE.search(s)
+    if not grid:
         raise SystemExit("index.html 中找不到 template-grid 容器")
     if BLOCK_RE.search(s):
         s = BLOCK_RE.sub(lambda m: m.group(1) + content + m.group(3), s, count=1)
     else:
-        s = s.replace(GRID, GRID + "\n      " + START + content + END, 1)
+        s = (s[:grid.end()] + "\n      " + START + content + END
+             + s[grid.end():])
 
     if s != src:
         with open(HOME, "w", encoding="utf-8") as f:
