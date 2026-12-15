@@ -15,6 +15,7 @@ so name them  01.jpg  02.jpg  03.jpg  ...  to control slide order.
 """
 import argparse
 import html
+import html as html_mod
 import zipfile
 import json
 import os
@@ -253,8 +254,6 @@ PAGE = """<!doctype html>
     {browse_cta}
   </div>
 
-  {kit_box}
-
   <section class="prose">
     <h2>About this template</h2>
     <p>{desc}</p>
@@ -275,6 +274,8 @@ PAGE = """<!doctype html>
   </section>
 
   {usage}
+
+  {kit_box}
 
   <!-- ===== Monetization: Affiliate recommendations + Lead magnet ===== -->
   <section class="affiliate-box">
@@ -1083,20 +1084,16 @@ CAT_PAGE = """<!doctype html>
     <div class="cat-chips">{chips}</div>
   </section>
 
+  <section class="prose">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">{faq_html}</div>
+  </section>
+
   <section class="lead-magnet" id="subscribe">
     <h2>📦 {lead_title}</h2>
     <p>{lead_copy}</p>
     <form action="/subscribe" method="POST" class="subscribe compact">
       <input type="hidden" name="source" value="cat_{cat}" />
-      <div class="pay-poll">
-        <p class="q">{poll_question} <i>(optional)</i></p>
-        <div class="opts">
-          <label><input type="radio" name="want" value="premium-templates" /> 💎 Premium templates ($3–9)</label>
-          <label><input type="radio" name="want" value="pro-tools" /> ⚡ Pro tools (batch, no limits)</label>
-          <label><input type="radio" name="want" value="membership" /> 🎟️ All-access membership</label>
-          <label><input type="radio" name="want" value="nothing" /> 🙂 Nothing — free is enough</label>
-        </div>
-      </div>
       <label class="kit-pick"><span>Your kit</span><select name="kit" aria-label="Choose a template kit">{kit_options}</select></label>
       <input type="email" name="email" placeholder="you@company.com" required />
       <button class="btn btn-primary" type="submit">Get the kit ZIP</button>
@@ -1179,8 +1176,12 @@ def build_category_pages(items):
 
         default_kit = kit_by_id(KIT_BY_CAT.get(cat, ""))
         lead_title, lead_copy = lead_magnet_copy(default_kit)
+        faq_html = "".join(
+            '<div class="faq-item"><h3>%s</h3><p>%s</p></div>'
+            % (html_mod.escape(q["name"]), html_mod.escape(q["acceptedAnswer"]["text"]))
+            for q in faq["mainEntity"])
         html = CAT_PAGE.format(
-            poll_question=poll_question_for(label.lower()),
+            faq_html=faq_html,
             subscribe_hint=subscribe_hint_for(label.lower()),
             aff_lead=affiliate_lead_for(label.lower()),
             kind=label.lower(), subject=label.lower(),

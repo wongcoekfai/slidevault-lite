@@ -19,14 +19,52 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="stylesheet" href="/assets/style.css?v=11" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this image extractor really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool runs entirely in your browser and is completely free, with no sign-up, watermark or file limit."}},
-{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The extraction happens locally in your browser using JavaScript. Your presentation never leaves your device, which makes it safe for confidential decks."}},
-{"@type":"Question","name":"How do I extract images from a PowerPoint file?","acceptedAnswer":{"@type":"Answer","text":"Pick your .pptx file and press Extract images. You get a ZIP containing every photo, icon and illustration stored inside the deck, with their original quality and filenames."}},
-{"@type":"Question","name":"What file types are extracted?","acceptedAnswer":{"@type":"Answer","text":"All raster images (PNG, JPEG, GIF, BMP, WebP, TIFF) plus SVG vector graphics. EMF and WMF Windows clipart is included by default and can be excluded with one click."}},
-{"@type":"Question","name":"Why did some slides not produce an image?","acceptedAnswer":{"@type":"Answer","text":"Some decks draw visuals directly with vector shapes, charts or SmartArt instead of embedding image files — those have no image to extract. Decks that only use charts may report zero images."}},
-{"@type":"Question","name":"Does it work with .ppt files or Google Slides?","acceptedAnswer":{"@type":"Answer","text":"Only .pptx files are supported. If your deck is in Google Slides, download it as .pptx first (File → Download → Microsoft PowerPoint). Legacy .ppt files must be converted to .pptx in PowerPoint first."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes — no sign-up, no watermark, no daily limit. The site is supported by ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What image formats are extracted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "All raster images stored in the deck: PNG, JPEG, GIF, BMP, WebP and TIFF — plus SVG vectors. EMF/WMF Windows clipart is included by default; uncheck the box if you only want photos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my deck report zero images?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Some presentations draw everything with vector shapes, charts or SmartArt instead of embedding image files — there is simply no image inside to extract. Try a different deck to confirm the tool works."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the images re-compressed or renamed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Every file is copied out byte-for-byte at its original quality, keeping its original name (image1.png, image2.jpeg, …)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you keep a copy of my presentation?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The file is read into your browser's memory, unpacked there, and handed straight back to you as a ZIP download. Nothing is stored or sent anywhere."
+   }
+  }
+ ]
+}
 </script>
 <!-- ===== Monetization: Google AdSense ===== -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6730005742175239" crossorigin="anonymous"></script>
