@@ -255,39 +255,6 @@ PAGE = """<!doctype html>
 
   {kit_box}
 
-  <!-- ===== Monetization: Affiliate recommendations + Lead magnet ===== -->
-  <section class="affiliate-box">
-    <h2>Finish your deck faster</h2>
-    <p>{aff_lead}</p>
-    <div class="aff-row">
-      <a class="aff-btn" href="{aff_canva_url}" target="_blank" rel="{aff_canva_rel}">Try Canva Pro<span>design anywhere</span></a>
-      <a class="aff-btn alt" href="{aff_envato_url}" target="_blank" rel="{aff_envato_rel}">Millions of assets on Envato<span>photos, fonts, video</span></a>
-    </div>
-    <p class="hint">{aff_hint}</p>
-  </section>
-
-  <section class="lead-magnet" id="subscribe">
-    <h2>📦 {lead_title}</h2>
-    <p>{lead_copy}</p>
-    <form action="/subscribe" method="POST" class="subscribe compact">
-      <input type="hidden" name="source" value="bundle_detail" />
-      <div class="pay-poll">
-        <p class="q">{poll_question} <i>(optional)</i></p>
-        <div class="opts">
-          <label><input type="radio" name="want" value="premium-templates" /> 💎 Premium {kind} templates ($3–9)</label>
-          <label><input type="radio" name="want" value="pro-tools" /> ⚡ Pro tools (batch, no limits)</label>
-          <label><input type="radio" name="want" value="membership" /> 🎟️ All-access membership</label>
-          <label><input type="radio" name="want" value="nothing" /> 🙂 Nothing — free is enough</label>
-        </div>
-      </div>
-      <label class="kit-pick"><span>Your kit</span><select name="kit" aria-label="Choose a template kit">{kit_options}</select></label>
-      <input type="email" name="email" placeholder="you@company.com" required />
-      <button class="btn btn-primary" type="submit">Get the kit ZIP</button>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
-    </form>
-    <p class="hint">{subscribe_hint}</p>
-  </section>
-
   <section class="prose">
     <h2>About this template</h2>
     <p>{desc}</p>
@@ -308,6 +275,30 @@ PAGE = """<!doctype html>
   </section>
 
   {usage}
+
+  <!-- ===== Monetization: Affiliate recommendations + Lead magnet ===== -->
+  <section class="affiliate-box">
+    <h2>Finish your deck faster</h2>
+    <p>{aff_lead}</p>
+    <div class="aff-row">
+      <a class="aff-btn" href="{aff_canva_url}" target="_blank" rel="{aff_canva_rel}">Try Canva Pro<span>design anywhere</span></a>
+      <a class="aff-btn alt" href="{aff_envato_url}" target="_blank" rel="{aff_envato_rel}">Millions of assets on Envato<span>photos, fonts, video</span></a>
+    </div>
+    <p class="hint">{aff_hint}</p>
+  </section>
+
+  <section class="lead-magnet" id="subscribe">
+    <h2>📦 {lead_title}</h2>
+    <p>{lead_copy}</p>
+    <form action="/subscribe" method="POST" class="subscribe compact">
+      <input type="hidden" name="source" value="bundle_detail" />
+      <label class="kit-pick"><span>Your kit</span><select name="kit" aria-label="Choose a template kit">{kit_options}</select></label>
+      <input type="email" name="email" placeholder="you@company.com" required />
+      <button class="btn btn-primary" type="submit">Get the kit ZIP</button>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+    </form>
+    <p class="hint">{subscribe_hint}</p>
+  </section>
 
   <section class="prose">
     <h2>File details</h2>
@@ -485,6 +476,15 @@ CAT_COPY = {
     },
 }
 
+DETAIL_INTRO = {
+    "business": "The slides follow the order of a working conversation: context first, the main point early, and supporting detail when someone asks for it.",
+    "marketing": "Marketing decks need both a story and evidence. This file separates the campaign narrative from the results, so neither gets buried under the other.",
+    "startup": "This deck is built for a fast first pass: one claim per slide, the proof in the headline, and the supporting material kept for the appendix.",
+    "sales": "Proposal decks are usually read on a screen rather than presented live. This layout keeps the headline short, the pricing on its own slide and the next step at the end.",
+    "education": "This deck is built for the back row and the laptop screen alike: one idea per slide, large enough type, and a structure that exports cleanly to PDF for handouts.",
+    "healthcare": "Clinical and hospital decks have mixed audiences in the room. This file leads with the evidence and translates the headline into plain language underneath.",
+}
+
 def guide_steps(it):
     """Five editing steps, each tied to this deck's real file facts."""
     n = it.get("slides_n") or 0
@@ -497,24 +497,20 @@ def guide_steps(it):
              % n) if n else ""
     steps = [
         "Download the .pptx and open it in PowerPoint, or upload it to Google Slides with "
-        "File &rarr; Import slides. The layouts and theme colours in this %s deck come through "
-        "on both." % tag.lower() + count,
-        "In the %s deck, replace the placeholder copy beginning with “%s”. Each headline, caption "
-        "and number in the %s is a normal text box, so you can restyle one slide without "
-        "breaking the rest." % (tag.lower(), first, it["title"]),
-        "For this %s deck, apply brand colours from Design &rarr; Variants &rarr; Colors. The %s slides in "
-        "%s deck use %s; because the layouts read from theme colours, one change recolours "
-        "every slide." % (tag.lower(), n or 0, tag.lower(), fonts),
-        ("Swap the %d embedded image%s in %s with right-click &rarr; Change Picture and keep the "
-         "crop. Placeholders are sized for 16:9, so replacements fill the frame without shifting "
-         "the layout." % (media, "" if media == 1 else "s", tag.lower())) if media else
-        "Swap any image in this %s deck with right-click &rarr; Change Picture and keep the crop. "
-        "Placeholders are sized for 16:9, so replacements fill the frame without shifting the "
-        "layout." % tag.lower(),
-        "For this %s deck, delete the slides you do not need, duplicate a layout for extra content, "
-        "then export to PDF if you are sending it ahead of the meeting." % tag.lower()
-        + (" The %s outline above lists the sections you will be choosing from." % tag.lower()
-           if outline else ""),
+        "File &rarr; Import slides. All %d slides keep their layouts and theme colours." % (n or 0),
+        "In “%s”, the sample copy is an ordinary text box; headlines, captions and numbers "
+        "can be restyled without changing the other slides." % it["title"],
+        "To apply your brand colours, use Design &rarr; Variants &rarr; Colors. This %d-slide file "
+        "uses %s, and the layouts read from theme colours, so changing Accent 1&ndash;6 recolours "
+        "the whole deck." % (n or 0, fonts),
+        ("This file contains %d embedded image%s. Replace them with right-click &rarr; Change "
+         "Picture and keep the crop; placeholders are sized for 16:9, so new images fill the "
+         "frame without shifting the layout." % (media, "" if media == 1 else "s")) if media else
+        "Any image you add can be cropped with right-click &rarr; Change Picture. The placeholders "
+        "are sized for 16:9, so replacements fill the frame without shifting the layout.",
+        "With %d slides in the file, delete the ones you do not need and duplicate a layout when "
+        "you need an extra page. Export to PDF if you are sending the deck ahead of the meeting."
+        % (n or 0),
     ]
     return steps
 
@@ -752,7 +748,7 @@ USAGE_BLOCK = """<section class="prose">
       <li>{chart_tip}</li>
     </ul>
     {compare}
-    <p>License for {subject}: free for personal and commercial use — <a href="/license/">read the one-clause license</a>. Need a {subject} variation we do not carry yet? <a href="/contact/">Request a template</a> and we will build the {subject} deck for you.</p>
+    <p>Licence: free for personal and commercial use — <a href="/license/">read the one-clause licence</a>. Can't find the variation you need? Send us the occasion and audience through <a href="/contact/">Request a template</a> and we'll consider it for the library.</p>
   </section>
 
 """
@@ -819,21 +815,18 @@ def usage_html(fpath, it):
         % ("%d" % n if n else "layouts", "s" if n and n != 1 else ""))
     if media:
         chart_tip = (
-            "<b>Charts and the %d embedded image%s in %s:</b> right-click a chart and choose <b>Edit Data</b> "
-            "(Google Slides: click the chart, then the link icon &rarr; Open in Google Sheets) to "
-            "drop in your own numbers, and use right-click &rarr; Change Picture for the artwork. "
-            "Layouts and colors stay as designed for “%s”; if you are importing to Slides first, "
-            "follow the <a href=\"/blog/how-to-import-pptx-into-google-slides/\">no-broken-layouts "
-            "guide</a>."
-            % (media, "" if media == 1 else "s", html.escape(anchor), html.escape(anchor)))
+            "<b>Charts and images:</b> this file contains %d embedded image%s. Right-click a chart and "
+            "choose <b>Edit Data</b> (Google Slides: click the chart, then the link icon &rarr; Open "
+            "in Google Sheets) to enter your own numbers, and right-click &rarr; Change Picture to "
+            "replace the artwork. If you import to Slides first, follow the "
+            "<a href=\"/blog/how-to-import-pptx-into-google-slides/\">no-broken-layouts guide</a>."
+            % (media, "" if media == 1 else "s"))
     else:
         chart_tip = (
             "<b>Charts carry sample data on purpose:</b> right-click any chart and choose "
             "<b>Edit Data</b> (Google Slides: click the chart, then the link icon &rarr; Open in "
-            "Google Sheets) to drop in your own numbers. The layouts behind “%s” stay as designed; "
-            "if you import to Slides first, follow the "
-            "<a href=\"/blog/how-to-import-pptx-into-google-slides/\">no-broken-layouts guide</a>."
-            % html.escape(anchor))
+            "Google Sheets) to enter your own numbers. If you import to Slides first, follow the "
+            "<a href=\"/blog/how-to-import-pptx-into-google-slides/\">no-broken-layouts guide</a>.")
     subject = (it.get("tag") or it.get("cat") or "presentation").lower()
     return USAGE_BLOCK.format(font_tip=font_tip, color_tip=color_tip,
                               chart_tip=chart_tip, subject=subject,
@@ -954,8 +947,7 @@ def subscribe_hint_for(label):
 
 
 def affiliate_lead_for(label):
-    return ("Free template + the right tools = done in minutes. "
-            "These are the ones that help with %s decks:" % label)
+    return "A few optional tools that can help you finish a deck:"
 
 
 def lead_magnet_copy(kit):
@@ -964,8 +956,8 @@ def lead_magnet_copy(kit):
                 "All %d decks, one download. Leave your email and the bundle is yours "
                 "immediately — we'll only write again when a new kit drops." % len(kit["slugs"]))
     return ("Get a complete template kit in one ZIP",
-            "Pick a kit above and we'll hand you all of its decks in one download, "
-            "right after you subscribe. New kits land in your inbox occasionally — nothing else.")
+            "Choose a kit and we'll send every deck in it as one ZIP. New kits are "
+            "announced occasionally — nothing else.")
 
 
 def section_html(it):
@@ -976,12 +968,11 @@ def section_html(it):
     outline = it.get("outline") or []
     if outline:
         inside = "".join("<li>%s</li>" % b for b in outline)
+        first = (outline[0] if outline else (it.get("tag") or "the cover"))
         lead = (
-            "This %s deck ships with %d slides on a 16:9 canvas. Read the outline below straight "
-            "from the source file for %s — the sections listed here are the sections you get "
-            "after download - the five previews above are the opening slides. In this %s, anything in "
-            "double curly brackets is placeholder copy waiting for your own text."
-            % (it["tag"].lower(), n, it["tag"].lower(), it["tag"].lower()))
+            DETAIL_INTRO[cat]
+            + " The %d slides below are taken from the file itself; placeholders such as “%s” "
+              "are there for your own copy." % (n, html.escape(first)))
     else:
         inside = "".join("<li>%s</li>" % b for b in (
             "A cover slide you can rebrand in one click",
