@@ -5,6 +5,7 @@
 // Uses URLSearchParams (no request.formData) to avoid the node:stream dependency.
 
 import { unsubToken, unsubUrl, sendWelcome } from "./_lib/welcome.js";
+import { parseCookies, verifyVisit, visitCookieName, recordAttempt } from "./_lib/antispam.js";
 // Generated from tools/kits.py by tools/gen_bundles.py — a strict whitelist so
 // the `kit` form field can never point at an arbitrary file on the site.
 import { KITS } from "./_lib/kits.js";
@@ -28,6 +29,26 @@ export async function onRequestPost(context) {
   // Basic bot trap: a hidden field real users never fill.
   if (params.get("website")) {
     // Pretend success to the bot, store nothing.
+    return htmlResponse(200, "Thanks for subscribing!");
+  }
+
+  // Anti-spam layer 1: a signed cookie issued on a real page view. A script
+  // that POSTs straight to this endpoint has no such cookie and is silently
+  // dropped (fake success, no row, no welcome email). Fail CLOSED here — this
+  // is the check that stops the 12-12 bulk submissions.
+  const secret = env.UNSUB_SECRET || env.BREVO_API_KEY;
+  const cookies = parseCookies(request.headers.get("cookie"));
+  const visit = await verifyVisit(cookies[visitCookieName()], secret, Date.now());
+  if (!visit.ok) {
+    console.warn("subscribe rejected: no valid visit cookie (" + visit.reason + ")");
+    return htmlResponse(200, "Thanks for subscribing!");
+  }
+
+  // Anti-spam layer 2: cap attempts per IP bucket. A bot that does load a page
+  // first still cannot flood the table or Brevo from one network.
+  const rate = await recordAttempt(env, request);
+  if (rate.over) {
+    console.warn("subscribe rate limited: bucket=" + rate.bucket + " count=" + rate.count);
     return htmlResponse(200, "Thanks for subscribing!");
   }
 

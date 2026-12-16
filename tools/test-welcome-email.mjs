@@ -22,6 +22,7 @@ const { readFileSync, writeFileSync } = await import("node:fs");
 // welcome.js and subscribe.js both import the generated kit whitelist, so the
 // temp .mjs copies need kits.js copied too and every import path rewritten.
 cpSync(join(ROOT, "functions", "_lib", "kits.js"), join(DIR, "_lib", "kits.mjs"));
+cpSync(join(ROOT, "functions", "_lib", "antispam.js"), join(DIR, "_lib", "antispam.mjs"));
 writeFileSync(join(DIR, "_lib", "welcome.mjs"),
   readFileSync(join(ROOT, "functions", "_lib", "welcome.js"), "utf8")
     .replace('"./kits.js"', '"./kits.mjs"'));
@@ -29,7 +30,8 @@ for (const name of ["subscribe.js", "unsubscribe.js"]) {
   const src = readFileSync(join(ROOT, "functions", name), "utf8");
   writeFileSync(join(DIR, name.replace(/\.js$/, ".mjs")), src
     .replace('"./_lib/welcome.js"', '"./_lib/welcome.mjs"')
-    .replace('"./_lib/kits.js"', '"./_lib/kits.mjs"'));
+    .replace('"./_lib/kits.js"', '"./_lib/kits.mjs"')
+    .replace('"./_lib/antispam.js"', '"./_lib/antispam.mjs"'));
 }
 
 const calls = [];
@@ -47,6 +49,11 @@ globalThis.fetch = async (url, init) => {
 
 const { onRequestPost } = await import(join(DIR, "subscribe.mjs"));
 const unsub = await import(join(DIR, "unsubscribe.mjs"));
+const { issueVisit } = await import(join(DIR, "_lib", "antispam.mjs"));
+// A real visitor has loaded a page and dwelt >2s before submitting. All the
+// email-behaviour tests below simulate that visitor; the honeypot case still
+// exercises its own path independently of the visit cookie.
+const VISIT_COOKIE = "sv_visit=" + await issueVisit("xkeysib-test", Date.now() - 5000);
 
 function fakeDB(changes) {
   const log = [];
@@ -65,7 +72,11 @@ function fakeDB(changes) {
 const post = (body) =>
   new Request("https://slidevaulte.com/subscribe", {
     method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
+    headers: {
+      "content-type": "application/x-www-form-urlencoded",
+      "cookie": VISIT_COOKIE,
+      "cf-connecting-ip": "203.0.113." + (Math.floor(Math.random() * 200) + 1),
+    },
     body: new URLSearchParams(body).toString(),
   });
 
